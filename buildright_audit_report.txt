@@ -65,7 +65,7 @@ Date columns converted to datetime format.
 Missing numeric values filled using median.
 Original raw dataset preserved.
 
-## 9. Correlation Heatmap and Regression Analysis
+9. Correlation Heatmap and Regression Analysis
 
 The correlation heatmap illustrates the Pearson correlation relationships among 30 numerical variables from the 40-column BuildRight Construction dataset. The heatmap follows the original dataset column order and displays both positive and negative relationships.
 
@@ -82,3 +82,24 @@ The analysis also identified five potential early-stage predictors of cost overr
 A multiple linear regression model was developed using these five features. The model achieved an R-squared score of **0.781 on the current test split**, indicating that it explained approximately 78.1% of the variation in cost overrun percentage in that test sample.
 
 This result exceeds the project's target R-squared score of 0.60. However, further validation is required before assuming that the model will perform similarly on unseen future construction projects.
+
+10. actionable Risk flags
+1. Low Design Maturity
+Projects with lower design maturity may face a higher risk of cost overruns.
+Recommended action: Review and finalise designs before project execution.
+
+2. High Estimate Uncertainty
+Projects with high estimate uncertainty may have less reliable cost forecasts.
+Recommended action: Review cost estimates and validate assumptions.
+
+3. Low Labour Availability
+Limited labour availability may create project cost and scheduling risks.
+Recommended action: Plan workforce requirements in advance.
+
+4. High Material Price Risk
+Higher material price risk may increase project costs.
+Recommended action: Monitor material prices and review procurement plans.
+
+5. High Baseline Material Inflation
+Higher expected material inflation may affect the project budget.
+Recommended action: Review material budgets and contingency provisions.
