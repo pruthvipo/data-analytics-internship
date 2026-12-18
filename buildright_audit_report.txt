@@ -1,0 +1,84 @@
+BUILDRIGHT CONSTRUCTION
+WEEK 1 - DATA AUDIT REPORT
+
+1. Dataset Overview
+Total Rows: 150
+Total Columns: 40
+
+2. Missing Values
+Total Missing Cells: 30
+
+Columns with Missing Values:
+design_maturity_pct: 9 (6%)
+material_price_risk_1_to_5: 7 (4.67%)
+procurement_lead_time_days: 6 (4%)
+labor_availability_pct: 8 (5.33%)
+
+3. Duplicate Check
+Duplicate Rows: 0
+
+4. Outlier Findings
+schedule_variance_days: 1
+change_orders_after_start: 2
+actual_cost_inr: 1
+cost_variance_inr: 7
+
+5. Initial Cleaning Plan
+- Investigate missing values.
+- Convert date columns to date format.
+- Review outliers before deciding how to handle them.
+- Preserve the original raw dataset.
+
+6. Analysis Plan
+
+- Clean and validate the dataset.
+- Study the relationship between project features and cost overrun.
+- Create a correlation heatmap.
+- Identify the top 5 predictors of cost overrun.
+- Build a simple regression model.
+- Evaluate the model using R-squared.
+- Prepare visualisations and actionable risk flags.
+
+7. Regression Model Results
+
+Model: Multiple Linear Regression
+Input Features: 5 potential early predictors
+Target Variable: cost_overrun_pct
+R-squared Score: 0.781
+
+Conclusion:
+The regression model achieved an R-squared score of 0.781,
+which exceeds the project target of 0.60.
+The selected features explain approximately 78.1% of the
+variation in cost overrun in the test dataset.
+
+8. Final Data Cleaning Summary
+
+Original Rows: 150
+Original Columns: 40
+Missing Values Before Cleaning: 30
+Missing Values After Cleaning: 0
+Duplicate Rows: 0
+Cleaned Dataset: buildright_construction_cleaned.csv
+
+Date columns converted to datetime format.
+Missing numeric values filled using median.
+Original raw dataset preserved.
+
+## 9. Correlation Heatmap and Regression Analysis
+
+The correlation heatmap illustrates the Pearson correlation relationships among 30 numerical variables from the 40-column BuildRight Construction dataset. The heatmap follows the original dataset column order and displays both positive and negative relationships.
+
+One notable finding is the moderate negative correlation between design maturity and cost overrun percentage (r = -0.508). This suggests that projects with higher design maturity tend to have lower cost overrun percentages in this dataset. However, correlation does not establish causation.
+
+The analysis also identified five potential early-stage predictors of cost overrun:
+
+1. Estimate uncertainty (+0.563)
+2. Design maturity (-0.508)
+3. Labour availability (-0.308)
+4. Material price risk (+0.272)
+5. Baseline material inflation (+0.264)
+
+A multiple linear regression model was developed using these five features. The model achieved an R-squared score of **0.781 on the current test split**, indicating that it explained approximately 78.1% of the variation in cost overrun percentage in that test sample.
+
+This result exceeds the project's target R-squared score of 0.60. However, further validation is required before assuming that the model will perform similarly on unseen future construction projects.
