@@ -1,314 +1,180 @@
-# BUILDRIGHT CONSTRUCTION
-# WEEK 1 – DATA AUDIT AND CLEANING REPORT
+BUILDRIGHT CONSTRUCTION
+WEEK 1 – DATA AUDIT AND CLEANING REPORT
 
-## INTRODUCTION
+INTRODUCTION
+This report explains the initial work completed on the BuildRight Construction dataset. The dataset contains details of 150 construction projects and has 40 columns.
+The first step was to understand the data and check whether it was suitable for analysis. I checked for missing values, duplicate records, incorrect data types and unusual numerical values.
+After reviewing the dataset, I performed the required cleaning steps and saved a separate cleaned file. I also carried out initial correlation and regression analysis to explore the relationship between project details and cost overruns.
 
-The aim of this project is to examine and prepare the BuildRight Construction dataset for further analysis. The dataset contains information about 150 construction projects and 40 columns.
+TASK 1: ANALYSIS ENVIRONMENT AND DATA AUDIT
 
-Before performing any analysis, the data needed to be checked for missing values, duplicate records, incorrect data types and unusual values. After completing the initial checks, the necessary cleaning steps were performed.
+1. Environment Setup
+I used Python in Visual Studio Code to perform the data audit and analysis.
+The following libraries were used during the work:
+Pandas was used to load the CSV file, inspect the columns and handle missing values.
+NumPy was used for numerical calculations and regression analysis.
+Matplotlib was used to create visualisations.
+Seaborn was used to prepare the correlation heatmap.
 
-The cleaned dataset was then used for correlation analysis and a basic regression model to explore the factors related to construction cost overruns.
+2. Dataset Overview
+The original dataset was loaded and inspected before making any changes.
+The dataset contained:
+Total records: 150
+Total columns: 40
+Numerical columns: 30
+Missing values: 30
+Duplicate rows: 0
+The initial check showed that the dataset had 150 project records. No duplicate rows were found. However, some columns contained missing values, and a few date columns needed to be converted into the correct format.
 
----
-
-# TASK 1: ANALYSIS ENVIRONMENT AND RAW DATA AUDIT
-
-## 1. Environment Setup
-
-The analysis was carried out using Python in VS Code.
-
-The following libraries were used:
-
-- **Pandas:** Used to load, inspect and clean the dataset.
-- **NumPy:** Used for numerical calculations and regression analysis.
-- **Matplotlib:** Used to create and save visualisations.
-- **Seaborn:** Used to create the correlation heatmap.
-
-## 2. Dataset Overview
-
-The original dataset was loaded successfully.
-
-The initial inspection showed the following:
-
- Audit Item  Result 
-|---|---:|
-| Total rows | 150 |
-| Total columns | 40 |
-| Numeric columns | 30 |
-| Missing cells | 30 |
-| Duplicate rows | 0 |
-
-The dataset contained 150 project records. No duplicate rows were found during the initial audit.
-
-## 3. Missing Value Analysis
-
+3. Missing Value Analysis
 Missing values were found in four columns.
+The details are listed below:
+design_maturity_pct: 9 missing values (6.00%)
+material_price_risk_1_to_5: 7 missing values (4.67%)
+procurement_lead_time_days: 6 missing values (4.00%)
+labor_availability_pct: 8 missing values (5.33%)
+There were 30 missing values altogether.
+These gaps needed to be handled because missing data can affect calculations and further analysis.
 
-The missing value percentages were:
+4. Outlier Analysis
+I used the Interquartile Range (IQR) method to check for unusual values in the numerical columns.
+The check identified the following potential outliers:
+schedule_variance_days: 1
+change_orders_after_start: 2
+actual_cost_inr: 1
+cost_variance_inr: 7
+No potential outliers were identified in the other numerical columns.
+I decided to keep these values in the dataset instead of removing them automatically. In construction projects, unusual costs or delays may reflect actual project conditions. Removing them without checking could result in losing useful information.
+The flagged values were therefore recorded for further review.
 
-| Column | Missing Percentage |
-|---|---:|
-| design_maturity_pct | 6.00% |
-| material_price_risk_1_to_5 | 4.67% |
-| procurement_lead_time_days | 4.00% |
-| labor_availability_pct | 5.33% |
+TASK 2: DATA CLEANING AND STANDARDISATION
 
-There were 30 missing cells in total.
+5. Column Name Check
+I checked the column names to see whether they followed a consistent naming format.
+The supplied column names were already in lowercase snake_case format. Therefore, no changes were required.
+Keeping column names consistent makes it easier to refer to them while writing Python code and performing analysis.
 
-These missing values needed to be handled before using the dataset for further analysis.
+6. Cleaning Steps
 
-## 4. Outlier Analysis
+6.1 Handling Missing Values
+The missing values in the four numerical columns were filled using the median of their respective columns.
+The values used were:
+design_maturity_pct: 69.00
+material_price_risk_1_to_5: 3.09
+procurement_lead_time_days: 67.50
+labor_availability_pct: 67.50
+I chose the median because it is less affected by unusually high or low values than the average. This was useful for filling the missing entries without removing any project records.
 
-The Interquartile Range (IQR) method was used to identify possible outliers in the numerical columns.
-
-The following columns contained flagged values:
-
-| Column | Number of Outliers |
-|---|---:|
-| schedule_variance_days | 1 |
-| change_orders_after_start | 2 |
-| actual_cost_inr | 1 |
-| cost_variance_inr | 7 |
-
-All other numerical columns had zero flagged outliers.
-
-The identified outliers were not removed. Some unusual values may represent actual differences between construction projects. Removing them without further investigation could affect the analysis.
-
-Therefore, these values were retained and documented for review.
-
----
-
-# TASK 2: CLEAN AND STANDARDISE DATASET
-
-## 5. Column Name Standardisation
-
-All column names were checked to make sure they followed a consistent lowercase snake_case format.
-
-The original column names were already in the required format. Therefore, no column name changes were needed.
-
-This check helps maintain consistency and makes the dataset easier to work with in Python.
-
-## 6. Data Cleaning and Transformation Decisions
-
-The following cleaning steps were completed.
-
-### 6.1 Handling Missing Values
-
-The missing values in the four numerical columns were filled using their respective median values.
-
-| Column | Missing Values Filled | Median Used |
-|---|---:|---:|
-| design_maturity_pct | 9 | 69.00 |
-| material_price_risk_1_to_5 | 7 | 3.09 |
-| procurement_lead_time_days | 6 | 67.50 |
-| labor_availability_pct | 8 | 67.50 |
-
-**Reason for choosing the median:**
-
-The median is less affected by unusually high or low values than the mean. It was selected to fill the missing numerical values while keeping all 150 project records.
-
-### 6.2 Converting Date Columns
-
-The following date columns were originally stored as text:
-
-- planned_start_date
-- planned_finish_date
-- actual_finish_date
-
-These columns were converted into the datetime data type using the day-month-year format.
-
-**Reason:**
-
-Date columns should use a proper date format so that they can be sorted and used in date-based analysis.
-
+6.2 Date Conversion
+Three columns were stored as text instead of proper date values.
+The columns were:
+planned_start_date
+planned_finish_date
+actual_finish_date
+I converted these columns into the datetime format using the day-month-year date pattern.
+This makes it easier to work with dates and perform future analysis involving project start and finish periods.
 All original non-missing date values were successfully converted.
 
-### 6.3 Checking Numeric Data Types
+6.3 Numerical Data Type Check
+I also checked the numerical columns to make sure they had suitable data types.
+No additional numerical conversions were required for the supplied dataset.
+This check was important because numerical columns are needed for calculations, correlation analysis and regression.
 
-The numerical columns were checked to make sure they had suitable numeric data types.
+6.4 Duplicate Check
+I checked the dataset again for duplicate records.
+There were no duplicate rows in the original dataset, so no records needed to be deleted.
+This helped make sure that the same project was not counted more than once.
 
-No additional numeric conversions were required for the supplied dataset.
-
-**Reason:**
-
-Numerical data types are necessary for calculations, correlation analysis and statistical operations.
-
-### 6.4 Duplicate Removal
-
-The dataset was checked for duplicate records.
-
-No duplicate rows were found. Therefore, no records needed to be removed.
-
-**Reason:**
-
-Duplicate records can affect analysis by counting the same project more than once.
-
----
-
-## 7. Before and After Cleaning Summary
-
-The cleaning results were checked after all transformations were completed.
-
-| Measure | Before Cleaning | After Cleaning |
-|---|---:|---:|
-| Missing values | 30 | 0 |
-| Duplicate rows | 0 | 0 |
-| Dataset rows | 150 | 150 |
-| Dataset columns | 40 | 40 |
-
-The cleaned dataset contains no missing values or duplicate records.
-
-The original dataset size was maintained.
-
-**Cleaned dataset file:**
-
+7. Cleaning Results
+After completing the cleaning steps, I checked the dataset again to confirm the results.
+Before cleaning, the dataset had 30 missing values and no duplicate rows.
+After cleaning, it had zero missing values and zero duplicate rows.
+The dataset still contained 150 rows and 40 columns. This means that all project records were retained during cleaning.
+The cleaned file was saved as:
 data/buildright_construction_cleaned.csv
+The final dataset has no missing values, which is within the required limit of less than 5%.
 
----
+INITIAL DATA ANALYSIS
 
-# DATA ANALYSIS
-
-## 8. Correlation Analysis
-
-After cleaning the dataset, correlation analysis was performed using the numerical columns.
-
-A correlation heatmap was generated and saved as:
-
+8. Correlation Analysis
+After cleaning the dataset, I performed correlation analysis on the numerical columns.
+I also created a heatmap and saved it as:
 correlation_heatmap.png
+The heatmap helps to understand how different numerical variables are related to cost overrun percentage.
+Some of the results from the correlation analysis were:
+cost_variance_inr: 0.790253
+estimate_uncertainty_pct: 0.563369
+rework_pct_at_close: 0.414919
+schedule_variance_days: 0.294860
+material_price_risk_1_to_5: 0.272073
+baseline_material_inflation_pct: 0.264470
+change_orders_after_start: 0.262957
+labor_availability_pct: -0.307899
+design_maturity_pct: -0.507925
+The results show that cost variance and estimate uncertainty have positive relationships with cost overrun percentage. Design maturity and labour availability show negative relationships.
+A positive correlation means that the two variables tend to move in the same direction. A negative correlation means that they tend to move in opposite directions.
+However, correlation alone does not show that one variable causes a change in another.
 
-The analysis was used to understand how different numerical variables were associated with the cost overrun percentage.
+9. Selection of Potential Early-Stage Predictors
+I selected five variables for the regression analysis. The selection was based on their possible usefulness during the early stages of a construction project.
+The selected variables were:
+estimate_uncertainty_pct: 0.563369
+design_maturity_pct: -0.507925
+labor_availability_pct: -0.307899
+material_price_risk_1_to_5: 0.272073
+baseline_material_inflation_pct: 0.264470
+These variables were considered because they may be available when a project is being planned or prepared.
+Some other variables had stronger correlations with cost overruns. However, variables such as actual cost, cost variance, rework and actual schedule performance may only become available during or after project execution.
+Using such variables in an early-stage prediction model could give an unrealistic picture of how well the model would work before a project starts. For this reason, I focused on the five selected predictors.
 
-Some of the important correlation results were:
+10. Regression Analysis
+I developed a basic multiple linear regression model using NumPy.
+The purpose of the model was to estimate cost overrun percentage using the five selected predictors.
+The data was divided into two parts:
+Training data: 80%
+Testing data: 20%
+I used a fixed random seed so that the same data split could be reproduced.
+Missing predictor values were handled using median values calculated from the training data.
+The model achieved an R-squared score of 0.781 on the test data.
+The required project target is 0.60 or higher. The current result is above this target.
+An R-squared score of 0.781 means that the model explained approximately 78.1% of the variation in cost overrun values in this particular test set.
+This is an initial result and does not guarantee the same performance on new construction projects. Further validation would be needed before using the model to support real project decisions.
 
-| Variable | Correlation with Cost Overrun |
-|---|---:|
-| cost_variance_inr | 0.790253 |
-| estimate_uncertainty_pct | 0.563369 |
-| rework_pct_at_close | 0.414919 |
-| schedule_variance_days | 0.294860 |
-| material_price_risk_1_to_5 | 0.272073 |
-| baseline_material_inflation_pct | 0.264470 |
-| change_orders_after_start | 0.262957 |
-| labor_availability_pct | -0.307899 |
-| design_maturity_pct | -0.507925 |
+11. Initial Project Risk Indicators
+The correlation and predictor analysis helped me identify some areas that may be useful when reviewing construction project risks.
+The following are initial risk indicators based on the selected variables.
+Low design maturity
+When the design is not sufficiently developed, project estimates may be less reliable. This could create problems during later stages of the project.
+Possible action: Review the design progress and try to resolve important design gaps before the project moves forward.
+High estimate uncertainty
+A high level of uncertainty in an estimate may mean that the expected project cost needs further checking.
+Possible action: Review the assumptions used in the estimate and check whether the planned costs are realistic.
+Low labour availability
+A shortage of available workers may affect the project's ability to follow its planned schedule.
+Possible action: Check workforce requirements and arrange labour resources in advance.
+High material price risk
+Changes in material prices may increase the expected cost of construction.
+Possible action: Monitor important material prices and review procurement plans regularly.
+High baseline material inflation
+Expected material price increases may put additional pressure on the project budget.
+Possible action: Review material cost assumptions and consider suitable budget provisions.
+These are initial risk indicators based on the relationships observed in the dataset. They are not yet a fully developed or validated automated risk-flagging system. Further work is needed to decide suitable warning levels and test whether the indicators are useful for ongoing projects.
 
-The results show that estimate uncertainty has a positive relationship with cost overrun percentage, while design maturity and labour availability have negative relationships.
+12. Limitations of the Analysis
+There are a few points to consider when interpreting these results.
+The dataset contains synthetic training data rather than records from actual construction projects.
+It includes only 150 project records, so the findings may not represent every type of construction project.
+Correlation shows relationships between variables but does not prove cause and effect.
+The regression result comes from one 80/20 train-test split. Testing the model with additional data and validation methods would provide more confidence in its performance.
+The proposed risk indicators also need further testing before they can be used as a practical warning system.
 
-Correlation shows an association between variables. It does not prove that one variable causes another.
+CONCLUSION
+The initial data audit and cleaning work for the BuildRight Construction project was completed.
+The original dataset contained 150 records, 40 columns and 30 missing values. I filled the missing numerical values using median imputation, converted the three date columns into datetime format and checked the numerical data types. I also checked for duplicate records and potential outliers.
+After cleaning, the dataset contained zero missing values and zero duplicate rows. The original number of records and columns remained unchanged.
+I then performed correlation analysis and generated a heatmap to examine the relationships between project variables and cost overrun percentage.
+A basic regression model was also developed using five potential early-stage predictors. It achieved an R-squared score of 0.781 on the test data, which is above the required target of 0.60.
+The work helped me practise loading, checking, cleaning and analysing a dataset using Python. It also gave me an initial understanding of how project information can be used to study possible cost-overrun risks.
+The cleaned dataset and initial analysis provide a starting point for the remaining work in the BuildRight Construction project.
 
-## 9. Selection of Five Potential Early-Stage Predictors
-
-Five variables were selected for the regression model.
-
-The selection focused on variables that could potentially be available during the planning stage of a construction project.
-
-The selected variables and their correlations were:
-
-| Predictor | Correlation |
-|---|---:|
-| estimate_uncertainty_pct | 0.563369 |
-| design_maturity_pct | -0.507925 |
-| labor_availability_pct | -0.307899 |
-| material_price_risk_1_to_5 | 0.272073 |
-| baseline_material_inflation_pct | 0.264470 |
-
-These variables were selected because they may help identify potential cost-overrun risks before or during the early stages of a project.
-
-Some other variables had stronger correlations but were related to events that happen during or after project completion. These were not selected as early-stage predictors.
-
-## 10. Regression Analysis
-
-A basic multiple linear regression model was developed using NumPy.
-
-The model used the five selected predictors to estimate cost overrun percentage.
-
-The dataset was divided into:
-
-- 80% training data
-- 20% testing data
-
-A fixed random seed was used so that the same train-test split could be reproduced.
-
-Missing predictor values for the model were handled using median values calculated from the training data.
-
-**Model result:**
-
-Test-set R-squared = 0.780
-
-The result means that the model explained approximately 78% of the variation in cost overrun values in this test dataset.
-
-This is above the project's target R-squared value of 0.60.
-
-However, the result comes from one train-test split. Additional testing and validation would be needed before using the model for real construction project decisions.
-
----
-
-# 11. ACTIONABLE RISK FLAGS
-
-Based on the selected predictors and their correlation results, the following potential risk areas were identified.
-
-### 1. Low Design Maturity
-
-When project designs are not sufficiently developed, cost estimates may be less reliable.
-
-**Suggested action:** Review and finalise project designs as early as possible.
-
-### 2. High Estimate Uncertainty
-
-High uncertainty in cost estimates may indicate that project costs need further review.
-
-**Suggested action:** Check cost estimates and validate the assumptions used during budgeting.
-
-### 3. Low Labour Availability
-
-Limited labour availability may create difficulties in project planning and execution.
-
-**Suggested action:** Plan workforce requirements and check labour availability in advance.
-
-### 4. High Material Price Risk
-
-Changes in material prices may affect the project budget.
-
-**Suggested action:** Monitor material prices and review procurement plans regularly.
-
-### 5. High Baseline Material Inflation
-
-Expected increases in material prices may put pressure on the planned budget.
-
-**Suggested action:** Review material budgets and consider suitable contingency provisions.
-
-These risk flags are based on observed relationships in the dataset. They should be treated as warning signs for further review, not as proof that a particular factor causes cost overruns.
-
----
-
-# 12. LIMITATIONS
-
-There are a few limitations to this analysis:
-
-- The dataset provided for the project is synthetic training data.
-- The dataset contains only 150 construction projects.
-- Correlation does not prove a cause-and-effect relationship.
-- The regression result is based on one random 80/20 train-test split.
-- The selected predictors and risk flags need further validation before practical use.
-
-Further analysis using additional project data could help improve the reliability of the findings.
-
----
-
-# CONCLUSION
-
-The Week 1 data audit and cleaning work for the BuildRight Construction project was completed successfully.
-
-The original dataset contained 150 rows, 40 columns and 30 missing values. The missing numerical values were handled using median imputation. The date columns were converted into datetime format, column names were checked, and duplicate records were reviewed.
-
-After cleaning, the dataset had zero missing values and zero duplicate rows. The original dataset size was maintained at 150 rows and 40 columns.
-
-Correlation analysis was also completed, and a heatmap was generated to examine relationships between numerical variables and cost overrun percentage.
-
-A basic regression model was developed using five potential early-stage predictors. It achieved a test-set R-squared score of 0.780, which is above the project's target of 0.60.
-
-Through this work, I gained practical experience in using Python and its data analysis libraries for inspecting, cleaning and analysing data. The completed work provides a cleaned dataset and an initial analysis that can be used for further investigation.
-
----
-
-**END OF WEEK 1 REPORT**
+END OF WEEK 1 REPORT

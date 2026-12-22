@@ -1,0 +1,37 @@
+BuildRight Construction – Acceptance Criteria Mapping
+
+Purpose
+
+I reviewed the five acceptance criteria mentioned in the BuildRight project brief. This document records what each requirement means, the evidence needed to show it is complete, and any points that still need clarification.
+
+1. Dataset Cleaning
+Requirement: The cleaned dataset must have less than 5% missing values.
+Evidence: Cleaned CSV file and before-and-after data quality report.
+Understanding: The dataset needs to be checked for missing values, incorrect data types and duplicate records before analysis begins.
+
+2. Correlation Heatmap
+Requirement: Prepare a correlation heatmap.
+Evidence: Correlation heatmap image showing relationships between project variables.
+Understanding: The heatmap will help identify which variables have stronger relationships with project cost overruns.
+
+3. Regression Analysis
+Requirement: The regression model must achieve an R² score of at least 0.60.
+Evidence: Regression output showing the model's R² score.
+Understanding: A regression model will be developed to study and estimate cost overruns using selected project variables.
+
+4. Final Report
+
+Requirement: Submit a five-page report with an executive summary.
+Evidence: Completed five-page report containing the analysis, visualisations, findings and recommendations.
+Understanding: The report should explain the main results in a clear way so the client can understand the findings.
+
+5. Project Risk Flags
+Requirement: Provide actionable risk flags for ongoing projects.
+Evidence: Risk indicators with explanations and suggested actions.
+Understanding: The analysis should help identify projects that may face cost-related risks. Factors such as design maturity, labour availability and material price risk may be useful.
+
+Points Requiring Clarification
+I understand the purpose and expected evidence for all five requirements. However, the exact week assigned to each deliverable should be confirmed from the corresponding weekly milestone instructions. I also need to understand how the final risk flags should be presented and validated.
+
+Conclusion
+This review helped me understand what BuildRight expects from the project and what evidence will be needed to demonstrate that each requirement has been completed.
