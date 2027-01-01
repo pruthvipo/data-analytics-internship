@@ -1,0 +1,5 @@
+region,Headphones,Laptop,Phone,Tablet
+East,8000,85000,0,32000
+North,0,85000,45000,32000
+South,8000,85000,45000,32000
+West,0,85000,45000,0
